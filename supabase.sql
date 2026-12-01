@@ -85,3 +85,11 @@ create policy "ataam receipts admin read" on storage.objects for select to authe
 create policy "ataam receipts admin delete" on storage.objects for delete to authenticated using (bucket_id='ataam-receipts' and public.at_is_admin());
 create policy "ataam gallery admin insert" on storage.objects for insert to authenticated with check (bucket_id='ataam-gallery' and public.at_is_admin());
 create policy "ataam gallery admin delete" on storage.objects for delete to authenticated using (bucket_id='ataam-gallery' and public.at_is_admin());
+
+-- table privileges (RLS above decides who can actually do what)
+grant select on public.at_wallets, public.at_gallery to anon, authenticated;
+grant insert, update, delete on public.at_wallets, public.at_gallery to authenticated;
+grant insert on public.at_donations to anon;
+grant select, insert, update, delete on public.at_donations to authenticated;
+grant select on public.at_admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;

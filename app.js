@@ -16,8 +16,8 @@
     kids.flat().forEach(k => k != null && e.append(k));
     return e;
   }
-  const money = n => Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 2 });
-  const when = t => new Date(t).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+  const money = n => Number(n).toLocaleString('ar-EG-u-nu-latn', { maximumFractionDigits: 2 });
+  const when = t => new Date(t).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
   const pubImg = p => C.url + '/storage/v1/object/public/ataam-gallery/' + p;
   function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2600); }
   function zoom(src) { const l = $('lightbox'); l.replaceChildren(h('img', { src })); l.hidden = false; l.onclick = () => l.hidden = true; }
@@ -133,7 +133,7 @@
         h('li', { text: 'صوّر إيصال التحويل وارفعه في الفورم.' }),
         h('li', { text: 'بنراجع الإيصال بنفسنا ونأكد التبرع، وبعدها بننزل صور توزيع الأكل.' }),
         h('div', { class: 'note', text: 'مفيش تأكيد أوتوماتيك للتحويلات. التبرع بيتحسب بعد مراجعة الإيصال بشكل يدوي، فممكن ياخد شوية وقت.' })),
-      h('h2', { text: 'حوّل على' }), WAL.length ? WAL.map(walletCard) : h('div', { class: 'empty', text: 'أرقام التحويل هتتضاف قريبًا.' }),
+      h('h2', { text: 'حوّل على' }), ...(WAL.length ? WAL.map(walletCard) : [h('div', { class: 'empty', text: 'أرقام التحويل هتتضاف قريبًا.' })]),
       h('h2', { text: 'بعد التحويل' }), donateForm(), h('div', { id: 'mine' }),
       h('h2', { text: 'صور التوزيع' }),
       g.length ? h('div', { class: 'grid' }, g.map(x => h('figure', {}, h('img', { src: pubImg(x.image_path), loading: 'lazy', alt: x.caption || 'توزيع أكل', on: { click: e => zoom(e.target.src) } }),
